@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India Travel Slider</title>
+
+<style>
+    :root{
+    --accent:#ff4c77;
+    --muted:#8b8b8b;
+    --line:#e9e9e9;
+    --card-shadow: 0 8px 30px rgba(22,22,22,0.06);
+    --max:1200px;
+  }
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins", serif;
+}
+body{
+    background:#fff;
+    color:#000;
+}
+
+/* NAVBAR */
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:18px 60px;
+    background:#000000d9;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.logo img{ width:50px; }
+.logo span{
+    color:#d44ec9;
+    font-size:25px;
+    font-weight:600;
+    font-family:"Poppins", serif;
+}
+
+.menu{
+    display:flex;
+    gap:30px;
+}
+
+.menu a{
+    color:#fff;
+    margin-left:25px;
+    text-decoration:none;
+    font-size:15px;
+}
+.menu .book-btn{
+    background:#f1839e;
+    padding:8px 18px;
+    border-radius:5px;
+}
+
+
+
+/* SLIDER */
+.slider{
+    height:100vh;
+    width:100%;
+    overflow:hidden;
+    position:relative;
+    margin-top:75px;
+}
+
+.slide{
+    width:100%;
+    height:100%;
+    position:absolute;
+    top:0;
+    left:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background-size:cover;
+    background-position:center;
+    opacity:0;
+    transition:opacity 0.8s ease-in-out;
+}
+.slide.active{ opacity:1; }
+
+.overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#00000070;
+}
+
+.content{
+    position:relative;
+    text-align:center;
+    color:white;
+    max-width:750px;
+}
+
+.content h1{
+    font-size:55px;
+    font-weight:700;
+    line-height:1.3;
+    margin-bottom:30px;
+}
+
+.sub-title{
+    font-size:18px;
+    margin-bottom:20px;
+}
+
+.btn-row{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+.btn{
+    padding:12px 35px;
+    border-radius:5px;
+    text-decoration:none;
+    font-size:16px;
+    font-weight:600;
+}
+.pink{ background:#ff3b75; color:white; }
+.outline{ border:2px solid #ffcf2e; color:#ffcf2e; }
+
+/* ARROWS */
+.arrow{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:#ffffff80;
+    padding:15px 22px;
+    border-radius:50%;
+    font-size:22px;
+    cursor:pointer;
+    color:#000;
+    font-weight:bold;
+    z-index:5;
+    transition:0.3s;
+}
+.arrow:hover{ background:white; }
+#prev{ left:20px; }
+#next{ right:20px; }
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .navbar{ padding:15px 20px; }
+    .menu{ display:none; }
+    .content h1{ font-size:35px; }
+}
+
+/* POPULAR SECTION */
+.popular-section{
+    width:100%;
+    padding:40px 30px;
+}
+
+.title{
+    font-size:32px;
+    font-weight:700;
+    margin-top:40px;
+    margin-bottom:15px;
+    text-align:center;
+    text-transform:uppercase;
+}
+.title span{
+    color:#ff3366;
+    font-weight:900;
+}
+
+/* TYPEWRITER for “Popular” */
+.typewriter{
+    display:inline-block;
+    overflow:hidden;
+    border-right:3px solid #ff3b75;
+    white-space:nowrap;
+    animation: typing 2.5s steps(15) forwards, blink .7s infinite;
+    color:#ff3b75;
+}
+
+/* Typing Animation */
+@keyframes typing{
+    from{ width:0 }
+    to{ width:260px; } 
+}
+
+/* Blinking Cursor */
+@keyframes blink{
+    0%{ border-color:transparent; }
+    50%{ border-color:#ff3b75; }
+    100%{ border-color:transparent; }
+}
+
+
+/* HORIZONTAL SCROLL */
+.slider-box{
+    width:100%;
+    overflow-x:auto;
+    overflow-y:hidden;
+    white-space:nowrap;
+    scroll-behavior:smooth;
+    padding-bottom:20px;
+}
+.slider-box::-webkit-scrollbar{
+    height:10px;
+}
+.slider-box::-webkit-scrollbar-thumb{
+    background:#ff3366;
+    border-radius:10px;
+}
+.slider-box::-webkit-scrollbar-track{
+    background:#ceee85;
+}
+
+/* CARD DESIGN */
+.card{
+    display:inline-block;
+    width:260px;
+    margin-right:18px;
+    border-radius:15px;
+    overflow:hidden;
+    background:#e3f777;
+    box-shadow:0 4px 15px rgba(0,0,0,0.12);
+    transition:0.3s;
+    vertical-align:top;
+}
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 6px 20px rgba(230, 238, 156, 0.18);
+}
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+.card p{
+    padding:10px;
+    font-weight:700;
+    font-size:17x;
+    text-align:center;
+}
+
+ .section-title{
+        text-align:center;
+        font-size:32px;
+        font-weight:600;
+        margin-top:40px;
+        margin-bottom:20px;
+        color: #080808;
+    }
+
+    /* --- SCROLL WRAPPER --- */
+    .scroll-wrapper{
+        display:flex;
+        gap:20px;
+        overflow-x:auto;
+        scroll-snap-type:x mandatory;
+        padding:20px;
+        scroll-behavior:smooth;
+    }
+
+   
+
+
+
+    .card{
+        min-width:280px;
+        height:360px;
+        border-radius:20px;
+        overflow:hidden;
+        scroll-snap-align:start;
+        background:#c1f34b;
+        position:relative;
+        flex-shrink:0;
+        box-shadow:0 8px 20px rgba(204, 134, 134, 0.15);
+    }
+
+    .card p{
+    padding:10px;
+    font-weight:700;
+    font-size:17px;
+    text-align:center;
+}
+
+    .card img{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+    }
+
+    .card-title{
+        position:absolute;
+        bottom:10px;
+        left:0;
+        width:100%;
+        text-align:center;
+        font-size:18px;
+        font-weight:600;
+        color:rgb(252, 247, 247);
+        text-shadow:0 2px 4px rgba(247, 240, 240, 0.7);
+    }
+    /* ---- AUTO SCROLL ANIMATION ---- */
+@keyframes autoScroll{
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+
+/* ======= HEADING ======= */
+.testimonal-section{
+    text-align:center;
+    padding-top:50px;
+}
+
+.testimonal-section h2{
+    font-size:55px;      /* Bigger font size */
+    font-weight:800;
+    color:#333;
+    text-align:center;
+    gap:initial
+}
+
+.testimonal-section h2 span{
+    color:#ff4c77;
+    font-weight:900;
+}
+.testimonal-heading h2{
+    font-size:55px;
+    font-weight:600;
+    color:#ff0c7d;
+}
+
+.testimonal-heading h2 span{
+    color:#ff4c77;
+    font-weight:700;
+    font-size: medium;
+}
+
+.testimonal-section p.sub{
+    margin-top:10px;
+    color:#2b2a2a;
+    font-size:20px; 
+}
+
+/* Cards Container */
+.testimonial-container{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    padding:40px 60px;
+    flex-wrap:wrap;
+    
+}
+/* Individual Card */
+.testi-card{
+    width:340px;
+    background:rgb(224, 223, 223);
+    padding:40px 30px;
+    border-radius:10px;
+    position:relative;
+    box-shadow:0px 5px 15px rgba(175, 130, 130, 0.1);
+    border-bottom:5px solid transparent;
+    transition:0.3s ease;
+}
+
+.testi-card:hover{
+    border-bottom:5px solid #ff4f6d;
+}
+
+/* Quote icon */
+.quote{
+    font-size:50px;
+    color:#e7e7e7;
+    font-weight:bold;
+    position:absolute;
+    top:10px;
+    left:15px;
+}
+
+/* Text */
+.testi-text{
+    margin-top:30px;
+    color:#555;
+    font-size:18px;
+    line-height:26px;
+    text-align:center;
+}
+
+.author{
+    margin-top:25px;
+    font-size:16px;
+    font-weight:600;
+    color:#ff4f6d;
+    text-align:center;
+}
+
+ .container{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:40px 20px;
+  }
+
+  /* BIG HEADING */
+  .hero-title{
+    text-align:center;
+    margin-bottom:38px;
+  }
+  .hero-title h1{
+    margin:0;
+    font-family:"Playfair Display", serif;
+    font-weight:700;
+    color:var(--accent);
+    font-size:48px;            
+    letter-spacing:0.4px;
+    line-height:1.05;
+  }
+  .hero-title p.lead{
+    margin:14px auto 0;
+    color:var rgb(53, 50, 50);
+    max-width:720px;
+    font-size:19px;
+  }
+
+  /* posts grid */
+  .posts{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:36px;
+    align-items:start;
+  }
+
+  /* card */
+  .post{
+    background:#dad6d6;
+    border-radius:6px;
+    overflow:hidden;
+    box-shadow:rgb(219, 65, 86);
+    transition:transform .28s ease;
+  }
+  .post:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 40px rgba(112, 74, 74, 0.08);
+  }
+
+  .post .media{
+    position:relative;
+    height:190px;
+    overflow:hidden;
+  }
+  .post .media img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transform:scale(1);
+    transition:transform .6s ease;
+  }
+  .post:hover .media img{ transform:scale(1.06); }
+
+  .post .meta{
+    display:flex;
+    gap:18px;
+    align-items:center;
+    padding:14px 18px;
+    color:var(--muted);
+    font-size:13px;
+  }
+  .meta .date,
+  .meta .comments{
+    display:inline-flex;
+    gap:8px;
+    align-items:center;
+  }
+  .meta svg{ opacity:0.9; }
+
+  .post .title{
+    padding: 0 18px 22px 18px;
+    margin:0;
+    font-family:"Playfair Display", serif;
+    font-size:18px;
+    line-height:1.3;
+    font-weight:700;
+    color:#111;
+    text-decoration:none;
+  }
+
+  /* underline accent row (like screenshot) */
+  .post .title + .accent-line{
+    height:6px;
+    margin:0 18px 18px 18px;
+    border-radius:6px;
+    background:linear-gradient(90deg,var(--accent) 0%, #ff7a9a 100%);
+    opacity:0;
+    transform:translateY(6px);
+    transition:all .28s ease;
+  }
+
+  /* make second item show colored underline as example */
+  .post.active .accent-line{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* small thin divider for non-active posts */
+  .post:not(.active) .accent-line{
+    background:transparent;
+    height:1px;
+    background:var(--line);
+    opacity:1;
+    transform:none;
+  }
+
+  /* responsive */
+  @media (max-width:1100px){
+    .hero-title h1{ font-size:40px; }
+    .posts{ grid-template-columns:repeat(2,1fr); gap:24px; }
+  }
+  @media (max-width:680px){
+    .hero-title h1{ font-size:32px; }
+    .posts{ grid-template-columns:1fr; }
+    .post .meta{ padding:10px 12px }
+    .post .title{ padding:0 12px 18px }
+    .post .media{ height:220px; }
+  }
+
+  /* small helpers for icons (calendar / comments) */
+  .icon{
+    width:18px;
+    height:18px;
+    display:inline-block;
+    opacity:0.9;
+  }
+
+  footer{
+    background:url('https://th.bing.com/th/id/R.f7dd9208530cd7f60b379efff6c88c27?rik=eVzDGlRyg9kLxQ&riu=http%3a%2f%2fimages.unsplash.com%2fphoto-1504732099162-d8c9d5ba3bfd%3fcrop%3dentropy%26cs%3dtinysrgb%26fit%3dmax%26fm%3djpg%26ixid%3dMnwxMjA3fDB8MXxzZWFyY2h8NHx8dHJhdmVsbGVyfHwwfHx8fDE2MjcyMDQxODg%26ixlib%3drb-1.2.1%26q%3d80%26w%3d1080&ehk=KaHClWSqjf4MIdSO%2fQOTSMthThCbLF4x8hvVRjvaTC4%3d&risl=&pid=ImgRaw&r=0') no-repeat center center/cover;;
+    width:100%;
+    height:100%;
+    padding:80px 10%;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+.footer-wrap{
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4.1fr);
+    gap: 28px;
+}
+footer .footer-top{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:40px;
+  color: white;
+  font-size: 20px;
+}
+
+/* LEFT SECTION */
+.footer-brand{
+  max-width:420px;
+  line-height:1.7;
+}
+
+.footer-brand img{
+  width:220px;
+  margin-bottom:20px;
+}
+
+.footer-social{
+  margin-top:25px;
+}
+
+.footer-social i{
+  font-size:18px;
+  margin-right:22px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.footer-social i:hover{
+  color:#e04f7c;
+}
+
+/* USEFUL LINKS */
+.footer-links h3{
+  font-size:20px;
+  margin-bottom:20px;
+  font-weight:600;
+  color: white;
+}
+
+.footer-links a{
+  display:block;
+  color:#fff;
+  text-decoration:none;
+  margin-bottom:10px;
+  font-size:15px;
+  transition:0.3s;
+}
+
+.footer-links a:hover{
+  color:#e04f7c;
+}
+
+/* CONTACT SECTION */
+.footer-contact h3{
+  font-size:28px;
+  margin-bottom:20px;
+  font-weight:600;
+  color: white;
+}
+
+.footer-contact p{
+  margin-bottom:12px;
+  font-size:15px;
+  color: white;
+}
+
+.footer-contact i{
+  margin-right:10px;
+  color:#e04f7c;
+  color: white;
+}
+
+/* SEND QUERY BUTTON */
+.send-btn{
+  background:transparent;
+  border:1px solid #fff;
+  color:#fff;
+  padding:12px 28px;
+  margin-top:20px;
+  border-radius:5px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.send-btn:hover{
+  background:#e04f7c;
+  border-color:#e04f7c;
+}
+
+/* BOTTOM BAR */
+.footer-bottom{
+  margin-top:60px;
+  border-top:1px solid #f5f0f0;
+  padding-top:25px;
+  text-align:center;
+}
+
+.bottom-links{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  margin-bottom:15px;
+}
+
+.bottom-links a{
+  color:#fff;
+  font-size:14px;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.bottom-links a:hover{
+  color:#e04f7c;
+}
+
+footer small{
+  font-size:13px;
+  color:#bbb;
+}
+
+/* ============================
+   PERFECT MOBILE FIX (UNDER 768px)
+   ============================ */
+
+   @media (max-width:768px){
+
+    .menu-btn{
+        display:block;
+        z-index:2000;
+    }
+
+    .menu{
+        position:fixed;
+        top:60px;
+        right:-100%;
+        width:70%;
+        height:100vh;
+        background:#111;
+        display:flex;
+        flex-direction:column;
+        padding:40px 20px;
+        gap:25px;
+        transition:0.4s ease;
+        z-index: 1999;
+    }
+
+     .menu a{
+        color:#fff !important;     /* FORCE TEXT VISIBLE */
+        font-size:20px;
+        text-decoration:none;
+        display:block;             /* Makes full row clickable */
+    }
+    
+
+    /* WHEN HAMBURGER IS CLICKED = MENU OPENS */
+    #menu-toggle:checked ~ .menu{
+        right:0;
+    }
+
+    /* CHANGE ☰ TO ✕ ON CLICK */
+    #menu-toggle:checked + .menu-btn::after{
+        content:"✕";
+        font-size:32px;
+    }
+
+    /* HIDE DEFAULT ☰ TEXT WHEN OPEN */
+    #menu-toggle:checked + .menu-btn{
+        color:#ff4c77;
+    }
+
+    .menu-btn{
+        color:white;
+    }
+
+    .menu-btn::after{
+        content:"";
+    }
+}
+@media (max-width:768px){
+
+    /* NAVBAR */
+    .navbar{
+        padding:12px 18px;
+    }
+    .logo img{ width:38px; }
+    .logo span{ font-size:20px; }
+    .menu{ display:none; }
+
+    /* SLIDER TEXT */
+    .content h1{
+        font-size:28px;
+        line-height:1.2;
+        padding:0 18px;
+    }
+    .sub-title{
+        font-size:14px;
+    }
+    .btn{
+        padding:10px 20px;
+        font-size:14px;
+    }
+
+    /* ARROWS */
+    .arrow{
+        padding:10px 14px;
+        font-size:18px;
+    }
+
+    /* POPULAR CARDS */
+    .card{
+        width:200px !important;
+        height:auto;
+    }
+    .card img{
+        height:140px;
+    }
+    .slider-box{
+        padding-left:10px;
+    }
+
+    /* TYPEWRITER WIDTH FIX */
+    @keyframes typing{
+        from{ width:0 }
+        to{ width:150px !important; }
+    }
+
+    /* TRAIN CARDS */
+    .scroll-wrapper{
+        gap:14px;
+        padding:14px;
+    }
+
+    .scroll-wrapper .card{
+        min-width:220px;
+        height:300px;
+    }
+
+    .card-title{
+        font-size:14px;
+    }
+
+    /* TESTIMONIALS */
+    .testimonial-container{
+        flex-direction:column;
+        padding:20px;
+        gap:20px;
+    }
+    .testi-card{
+        width:100%;
+    }
+    .testimonal-section h2{
+        font-size:28px;
+        line-height:1.3;
+    }
+    .testimonal-section p.sub{
+        font-size:16px;
+        padding:0 10px;
+    }
+
+    /* BLOG STORIES */
+    .posts{
+        grid-template-columns:1fr !important;
+        gap:20px;
+    }
+    .post .media{
+        height:200px;
+    }
+
+    /* FOOTER */
+    footer{
+        padding:40px 20px;
+        background-attachment:scroll;
+    }
+    .footer-top{
+        display:block;
+        text-align:center;
+    }
+    .footer-brand img{
+        width:150px;
+    }
+    .footer-links,
+    .footer-contact{
+        margin-top:25px;
+    }
+    .bottom-links{
+        gap:20px;
+        flex-wrap:wrap;
+    }
+}
+
+  
+    
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyn6gwCt67Cil4OqZiXSQgDyCGzfnh-0RAfg&s">
+        <span>Sunset Tours</span>
+    </div>
+    <label for="menu-toggle" class="menu-btn">☰</label>
+
+    <nav class="menu">
+        <a href="#">Destinations</a>
+        <a href="#">Packages</a>
+        <a href="#">Festival Tour</a>
+        <a href="#">Pilgrimage India</a>
+        <a href="#">Luxurious of India</a>
+        <a href="#">Blogs</a>
+        <a href="#" class="book-btn">Book Now</a>
+    </nav>
+</header>
+
+<!-- SLIDER -->
+<div class="slider">
+
+    <div id="prev" class="arrow">&#10094;</div>
+    <div id="next" class="arrow">&#10095;</div>
+
+    <div class="slide" style="background-image:url('https://cdn.pixabay.com/photo/2020/01/31/14/27/taj-mahal-sunset-4808229_1280.jpg');">
+        <div class="overlay"></div>
+        <div class="content">
+            <p class="sub-title">Explore India with Our Package</p>
+            <h1>Explore India,<br>Festivals & Culture</h1>
+            <div class="btn-row">
+                <a href="#" class="btn pink">Contact Us</a>
+                <a href="#" class="btn outline">Packages</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide active" style="background-image:url('https://www.remotelands.com/travelogues/app/uploads/2018/04/India-palaces-1280x640.jpg');">
+        <div class="overlay"></div>
+        <div class="content">
+            <p class="sub-title">Explore India with Our Package</p>
+            <h1>Experience Unique & Luxury<br>Hotel in India</h1>
+            <div class="btn-row">
+                <a href="#" class="btn pink">Contact Us</a>
+                <a href="#" class="btn outline">Packages</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" style="background-image:url('https://www.themaharajatrain.com/wp-content/uploads/2024/09/Why-did-IRCTC-launch-the-Maharajas-Express-1024x683.webp');">
+        <div class="overlay"></div>
+        <div class="content">
+            <p class="sub-title">Explore India with Our Package</p>
+            <h1>Experience Luxury Trains of<br>India</h1>
+            <div class="btn-row">
+                <a href="#" class="btn pink">Contact Us</a>
+                <a href="#" class="btn outline">Packages</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- POPULAR SECTION -->
+<section class="popular-section">
+
+    <div class="title">
+        Most <span class="typewriter">Popular Tour</span> 
+    <span class="line"></span> of India
+    </div>
+
+    <div class="slider-box">
+
+        <!-- CARDS -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&w=800">
+            <p>Golden Triangle Tour</p>
+        </div>
+
+        <div class="card">
+            <img src="https://media.istockphoto.com/id/1046313914/photo/tourists-enjoy-bike-ride-on-himalaya-mountain-road.jpg">
+            <p>Ladakh</p>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn.pixabay.com/photo/2013/07/19/17/38/kerala-165347_1280.jpg">
+            <p>Kerala Backwaters</p>
+        </div>
+
+        <div class="card">
+            <img src="https://media.istockphoto.com/id/2122566559/photo/view-on-india-gate.jpg">
+            <p>India Gate</p>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn.pixabay.com/photo/2022/07/13/15/25/ganges-7319480_1280.jpg">
+            <p>Varanasi Ghats</p>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn.pixabay.com/photo/2017/05/30/05/46/goa-2355885_1280.jpg">
+            <p>Goa Beach</p>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn.pixabay.com/photo/2017/09/07/23/05/beautiful-pakistan-2727048_1280.jpg">
+            <p>Kashmir Valley</p>
+        </div>
+
+    </div>
+
+    <div class="scroll-wrapper"></div>
+    <div class="title">
+        Experience<span class="typewriter">Luxury Trains</span> 
+    <span class="line"></span> of India
+    </div>
+
+<div class="scroll-wrapper">
+    <div class="card">
+        <img src="https://www.deccan-odyssey-india.com/wp-content/uploads/photo-gallery/deccan-odyssey-india.jpg?bwg=1700804499">
+        <div class="card-title">Deccan Odyssey</div>
+    </div>
+
+    <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRD3hJo67E4pAX476TRFlT2YHm8-1tNqchTO8-FN_FTOSD002Q6wHRmP5sLUtyB2K5oI38&usqp=CAU">
+        <div class="card-title">The Golden Chariot</div>
+    </div>
+
+    <div class="card">
+        <img src="https://4.bp.blogspot.com/-zS0poekxwWQ/TeoNbFaF3qI/AAAAAAAAAEQ/vTC-lV6kVXg/s400/palace-on-wheels-ext-2.jpg">
+        <div class="card-title">Palace on Wheels</div>
+    </div>
+
+    <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvErF8Xc8wcrATa_S5S31JvgtAg0tst1AGJQ&s">
+        <div class="card-title">Maharaja Express</div>
+    </div>
+
+    <!-- DUPLICATE SET (SET 2) FOR SMOOTH LOOP -->
+        <div class="card">
+            <img src="https://www.deccan-odyssey-india.com/wp-content/uploads/photo-gallery/deccan-odyssey-india.jpg?bwg=1700804499">
+            <div class="card-title">Deccan Odyssey</div>
+        </div>
+
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRD3hJo67E4pAX476TRFlT2YHm8-1tNqchTO8-FN_FTOSD002Q6wHRmP5sLUtyB2K5oI38&usqp=CAU">
+            <div class="card-title">The Golden Chariot</div>
+        </div>
+
+        <div class="card">
+            <img src="https://4.bp.blogspot.com/-zS0poekxwWQ/TeoNbFaF3qI/AAAAAAAAAEQ/vTC-lV6kVXg/s400/palace-on-wheels-ext-2.jpg">
+            <div class="card-title">Palace on Wheels</div>
+        </div>
+
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvErF8Xc8wcrATa_S5S31JvgtAg0tst1AGJQ&s">
+            <div class="card-title">Maharaja Express</div>
+        </div>
+</div>
+
+<!-- TESTIMONIAL SECTION -->
+<section class="testimonal-section">
+    <h2>A Legacy of <span>Happy Customers</span></h2>
+    <p class="sub">Creating unforgettable journeys that turn travelers into lifelong storytellers</p>
+    
+    <div class="testimonial-container">
+
+        <!-- Card 1 -->
+        <div class="testi-card">
+            <div class="quote">❝</div>
+            <p class="testi-text">
+                India Travel smoothly arranged a lovely 10-day trip for my husband and me to the
+                25th annual Hornbill Festival in Nagaland, India.
+            </p>
+            <div class="author">Sheila Mahoney</div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="testi-card">
+            <div class="quote">❝</div>
+            <p class="testi-text">
+                It was our first visit in India. Shikhar Travels organized our trip “golden triangle”
+                perfectly. It was a good choice of places and hotels.
+            </p>
+            <div class="author">Annette Krause-Thiel</div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="testi-card">
+            <div class="quote">❝</div>
+            <p class="testi-text">
+                We took a tour of Northern India through India Travels in 2023. It was memorable.
+                The travel team of Meenakshi, Vikas and Devesh was great.
+            </p>
+            <div class="author">Deepak Kalyan</div>
+        </div>
+
+    </div>
+
+
+</section>
+
+<div class="container">
+
+  <!-- Heading -->
+  <header class="hero-title">
+    <h1>Our Latest Travel Stories</h1>
+    <p class="lead">Real experiences, insider tips and beautiful journeys — curated stories from travellers and guides across India.</p>
+  </header>
+
+  <!-- Posts grid -->
+  <section class="posts">
+
+    <!-- Post 1 -->
+    <article class="post">
+      <div class="media">
+        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&w=1400&q=70" alt="Rameswaram">
+      </div>
+
+      <div class="meta">
+        <div class="date">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 2v2M16 2v2M3 8h18M5 22h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z" stroke="#777" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>November 19, 2025</span>
+        </div>
+
+        <div class="comments">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#777" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>0</span>
+        </div>
+      </div>
+
+      <h3 class="title">Best Places to Visit in Rameswaram: A Complete Guide for...</h3>
+      <div class="accent-line"></div>
+    </article>
+
+    <!-- Post 2 (active with pink underline) -->
+    <article class="post active">
+      <div class="media">
+        <img src="https://www.remotelands.com/travelogues/app/uploads/2018/04/India-palaces-1280x640.jpg" alt="India tours">
+      </div>
+
+      <div class="meta">
+        <div class="date">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 2v2M16 2v2M3 8h18M5 22h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z" stroke="#777" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>November 10, 2025</span>
+        </div>
+
+        <div class="comments">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#777" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>0</span>
+        </div>
+      </div>
+
+      <h3 class="title">Hidden Places in Leh – Lakes, Villages & Monasteries Tourists Miss</h3>
+      <div class="accent-line"></div>
+    </article>
+
+    <!-- Post 3 -->
+    <article class="post">
+      <div class="media">
+        <img src="https://cdn.pixabay.com/photo/2017/05/30/05/46/goa-2355885_1280.jpg" alt="Palace on wheels">
+      </div>
+
+      <div class="meta">
+        <div class="date">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 2v2M16 2v2M3 8h18M5 22h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z" stroke="#777" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>November 10, 2025</span>
+        </div>
+
+        <div class="comments">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#777" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>0</span>
+        </div>
+      </div>
+
+      <h3 class="title">Why the Palace on Wheels Is the Best Way to...</h3>
+      <div class="accent-line"></div>
+    </article>
+
+  </section>
+</div>
+
+<footer>
+
+  <div class="footer-top">
+    
+    <!-- BRAND & INFO -->
+    <div class="footer-brand">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyn6gwCt67Cil4OqZiXSQgDyCGzfnh-0RAfg&s" alt="India Travel Logo">
+      <p>
+        IndiaTravel is a gateway of information and services for travelers who want to 
+        get to know India a little bit better.
+      </p>
+
+      <div class="footer-social">
+        <i class="fa-brands fa-facebook-f"></i>
+        <i class="fa-brands fa-x-twitter"></i>
+        <i class="fa-brands fa-linkedin-in"></i>
+        <i class="fa-brands fa-instagram"></i>
+        <i class="fa-brands fa-youtube"></i>
+      </div>
+    </div>
+
+    <!-- USEFUL LINKS -->
+    <div class="footer-links">
+      <h3>Useful Links</h3>
+      <a href="#">Home</a>
+      <a href="#">About us</a>
+      <a href="#">Tour Packages</a>
+      <a href="#">Destinations</a>
+      <a href="#">Blogs</a>
+      <a href="#">Destination Wedding</a>
+
+      <button class="send-btn">Send Query</button>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-contact">
+      <h3>Contact</h3>
+      <p><i class="fa-solid fa-location-dot"></i>New Delhi, India</p>
+      <p><i class="fa-solid fa-envelope"></i>info@indiatravel.com</p>
+
+      <h3 style="margin-top:30px;">WhatsApp</h3>
+      <p><i class="fa-brands fa-whatsapp"></i>+91 98210 88817</p>
+    </div>
+
+  </div>
+
+  <!-- Bottom Section -->
+  <div class="footer-bottom">
+    <div class="bottom-links">
+      <a href="#">Disclaimer</a>
+      <a href="#">Network Website</a>
+      <a href="#">Travel Tips</a>
+    </div>
+  </div>
+
+</footer>
+
+<script>
+const slides = document.querySelectorAll(".slide");
+let index = 0;
+
+document.getElementById("next").onclick = () => {
+    slides[index].classList.remove("active");
+    index = (index + 1) % slides.length;
+    slides[index].classList.add("active");
+};
+
+document.getElementById("prev").onclick = () => {
+    slides[index].classList.remove("active");
+    index = (index - 1 + slides.length) % slides.length;
+    slides[index].classList.add("active");
+};
+</script>
+
+
+</body>
+</html>
